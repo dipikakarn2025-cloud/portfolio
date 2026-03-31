@@ -1,0 +1,482 @@
+*{
+    margin: 0px;
+}
+
+.hero {
+
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+
+   background-image: url("/assest/image/hero.jpg");
+    background-size: cover;        /* makes image responsive */
+    background-position: center;   /* keeps focus center */
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.hero-text {
+    max-width: 520px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: white;
+    
+}
+
+.hero p {
+    font-size: 18px;
+    color: #B8C0CC;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* tabe */
+
+@media (max-width: 768px) {
+
+.hero {
+    min-height: 100vh;
+    padding: 60px 20px;
+
+    /* Important: shift image to right */
+    background-position: 70% center;
+}
+
+/* Stronger overlay for readability */
+.hero-overlay {
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.85) 0%,
+        rgba(0,0,0,0.6) 50%,
+        rgba(0,0,0,0.2) 100%
+    );
+}
+
+/* Center content better */
+.hero-content {
+    display: flex;
+    align-items: center;
+}
+
+.hero-text {
+    max-width: 100%;
+}
+
+/* Typography scaling */
+.hero h1 {
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.hero p {
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* Buttons stacked */
+.hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-primary,
+.btn-secondary {
+    width: 100px;;
+    text-align: center;
+
+}
+
+.hero {
+    background-position: right center;
+}
+
+}
+
+/* mobile */
+
+@media (min-width: 481px) and (max-width: 1024px) {
+
+.hero {
+    min-height: 100vh;
+    padding: 80px 0;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.hero p {
+    font-size: 16px;
+}
+
+}
+
+
+/* Work section */
+
+/* SECTION */
+
+* {
+  box-sizing: border-box;
+}
+
+.selected-work {
+  padding: 60px 5%;
+  background-color: #0F0F0F;
+}
+.short-form{
+  background: #111;
+  padding: 30px;
+  border-radius: 12px;
+
+}
+
+.long-form{
+    background: #0d0d0d;
+  padding: 30px;
+  border-radius: 12px;
+  margin-top: 40px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  font-size: 28px;
+  font-weight: 500;
+  color: #B3B3B3;
+
+  margin-bottom: 50px;
+  letter-spacing: 1px;
+}
+
+/* LEFT & RIGHT LINES */
+.section-title::before,
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #333;
+  max-width: 100px;
+}
+
+.Heading{
+  text-align: center;
+  font-size: 42px;
+  font-weight: 600;
+  margin: 20px 0;
+  color: #FFFFFF;
+}
+
+.sub{
+  text-align: center;
+  color: #B3B3B3;
+  font-size: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.group-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #ddd;
+  position: relative;
+}
+
+/* line under title */
+.group-title::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #333;
+  margin-top: 10px;
+}
+
+/* GRID */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* SCROLL */
+.work-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.work-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.work-scroll::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+/* CARD */
+.work-card {
+  background: #1A1A1A;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.3s ease;
+  min-width: 300px;
+  color: #FFFFFF;
+}
+
+.work-card.large {
+  min-width: 350px;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+}
+
+/* MEDIA */
+.media {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.thumb,
+.video-frame {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-frame {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* HOVER EFFECT */
+.work-card:hover .thumb {
+  opacity: 0;
+}
+
+.work-card:hover .video-frame {
+  opacity: 1;
+}
+
+/* CONTENT */
+.content {
+  padding: 15px;
+}
+
+.content h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.content p {
+  font-size: 13px;
+  opacity: 0.7;
+  color: #B3B3B3;
+}
+
+
+
+/* =========================
+   GLOBAL FIX
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+/* =========================
+   TABLET (≤ 900px)
+========================= */
+@media (max-width: 900px) {
+
+  /* Section spacing */
+  .selected-work {
+    padding: 70px 4%;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 26px;
+  }
+
+  .group-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  /* SHORT FORM GRID → 2 columns */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Cards */
+  .work-card {
+    border-radius: 14px;
+  }
+
+  /* Media (image/video area) */
+  .media {
+    height: 200px;
+  }
+
+  /* Text content */
+  .content {
+    padding: 14px;
+  }
+
+  .content h3 {
+    font-size: 15px;
+  }
+
+  .content p {
+    font-size: 13px;
+  }
+
+  /* LONG FORM → horizontal scroll */
+  .work-scroll {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+  }
+
+  /* IMPORTANT: prevent shrinking */
+  .work-card.large {
+    min-width: 300px;
+    flex-shrink: 0;
+  }
+}
+
+
+/* =========================
+   MOBILE (≤ 600px)
+========================= */
+@media (max-width: 600px) {
+
+  /* Section spacing */
+  .selected-work {
+    padding: 60px 15px;
+  }
+
+  /* Titles smaller */
+  .section-title {
+    font-size: 22px;
+  }
+
+  .group-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  /* SHORT FORM GRID → 1 column */
+  .work-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  /* Card full width feel */
+  .work-card {
+    width: 100%;
+  }
+
+  /* Media smaller */
+  .media {
+    height: 180px;
+  }
+
+  /* Content tighter */
+  .content {
+    padding: 12px;
+  }
+
+  .content h3 {
+    font-size: 14px;
+  }
+
+  .content p {
+    font-size: 12px;
+  }
+
+  /* LONG FORM scroll */
+  .work-scroll {
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  /* Smaller scroll cards */
+  .work-card.large {
+    min-width: 260px;
+    flex-shrink: 0;
+  }
+}
+
+
+/* =========================
+   SCROLLBAR STYLING
+========================= */
+.work-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.work-scroll::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 10px;
+}
+
+
+/* =========================
+   SMOOTH SCROLL SNAP (PRO)
+========================= */
+.work-scroll {
+  scroll-snap-type: x mandatory;
+}
+
+.work-card.large {
+  scroll-snap-align: start;
+}
